@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exotic Aqua Türkiye — Singapur'dan Türkiye'ye Egzotik Tatlı Su Balıkları</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-deep: #050d1a; --bg-dark: #0a1628; --bg-card: #0f1e35;
+      --accent: #3ecfb2; --accent2: #1a8fd1;
+      --text-main: #e8f0fe; --text-muted: #7a9bbf; --border: rgba(62,207,178,0.15);
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg-deep); color: var(--text-main); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.7; min-height: 100vh; }
+
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(5,13,26,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 600; color: var(--text-main); text-decoration: none; }
+    .logo span { color: var(--accent); }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a { text-decoration: none; font-size: 0.9rem; font-weight: 400; color: var(--text-muted); letter-spacing: 0.03em; transition: color 0.2s; }
+    nav ul a:hover, nav ul a.active { color: var(--accent); }
+    .nav-cta { border: 1px solid var(--accent); color: var(--accent) !important; padding: 0.4rem 1.1rem; border-radius: 4px; transition: background 0.2s !important; }
+    .nav-cta:hover { background: var(--accent) !important; color: var(--bg-deep) !important; }
+
+    .hero { min-height: 90vh; display: flex; align-items: center; padding: 5rem 5%; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 80% at 70% 50%, rgba(26,143,209,0.12) 0%, transparent 70%), radial-gradient(ellipse 40% 60% at 30% 60%, rgba(62,207,178,0.08) 0%, transparent 60%); pointer-events: none; }
+    .hero-content { position: relative; max-width: 620px; }
+    .hero-badge { display: inline-block; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--border); padding: 0.3rem 0.9rem; border-radius: 2px; margin-bottom: 1.5rem; }
+    .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.8rem, 6vw, 4.5rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; margin-bottom: 1.2rem; }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero p { font-size: 1.05rem; color: var(--text-muted); max-width: 500px; margin-bottom: 2.2rem; }
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary { background: var(--accent); color: var(--bg-deep); border: none; padding: 0.8rem 2rem; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500; border-radius: 4px; cursor: pointer; transition: opacity 0.2s, transform 0.15s; }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+    .btn-secondary { background: transparent; color: var(--text-main); border: 1px solid rgba(232,240,254,0.2); padding: 0.8rem 2rem; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; transition: border-color 0.2s, color 0.2s; }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    .stats-bar { background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 1.5rem 5%; display: flex; justify-content: space-around; flex-wrap: wrap; gap: 1rem; }
+    .stat { text-align: center; }
+    .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; color: var(--accent); display: block; }
+    .stat-label { font-size: 0.8rem; color: var(--text-muted); letter-spacing: 0.05em; }
+
+    section { padding: 5rem 5%; }
+    .section-header { text-align: center; margin-bottom: 3rem; }
+    .section-tag { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 0.6rem; }
+    .section-header h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 600; }
+
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+    .product-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; transition: transform 0.2s, border-color 0.2s; }
+    .product-card:hover { transform: translateY(-4px); border-color: rgba(62,207,178,0.4); }
+    .card-img { width: 100%; height: 180px; background: var(--bg-dark); display: flex; align-items: center; justify-content: center; font-size: 4rem; }
+    .card-body { padding: 1.2rem; }
+    .card-origin { font-size: 0.72rem; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.3rem; }
+    .card-name { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .card-desc { font-size: 0.83rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.5; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; }
+    .card-price { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 600; color: var(--accent); }
+    .card-price span { font-size: 0.8rem; color: var(--text-muted); font-family: 'DM Sans', sans-serif; font-weight: 300; }
+    .btn-card { background: transparent; border: 1px solid var(--accent); color: var(--accent); padding: 0.4rem 1rem; font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 500; border-radius: 4px; cursor: pointer; transition: background 0.2s, color 0.2s; }
+    .btn-card:hover { background: var(--accent); color: var(--bg-deep); }
+
+    .mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .mv-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 2rem; }
+    .mv-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--accent); margin-bottom: 1rem; }
+    .mv-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.8; }
+
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+    .why-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 2rem 1.5rem; text-align: center; }
+    .why-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+    .why-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .why-card p { font-size: 0.85rem; color: var(--text-muted); }
+
+    .cta-banner { background: linear-gradient(135deg, #0a2040 0%, #0f2e50 100%); border: 1px solid rgba(62,207,178,0.2); border-radius: 12px; padding: 4rem 3rem; text-align: center; margin: 0 5% 5rem; }
+    .cta-banner h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 600; margin-bottom: 0.8rem; }
+    .cta-banner p { color: var(--text-muted); margin-bottom: 2rem; }
+
+    footer { background: var(--bg-card); border-top: 1px solid var(--border); padding: 3rem 5% 2rem; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 2rem; }
+    .footer-brand p { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.8rem; max-width: 300px; }
+    .footer-col h4 { font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.5rem; }
+    .footer-col ul a { text-decoration: none; font-size: 0.88rem; color: var(--text-main); opacity: 0.7; transition: opacity 0.2s, color 0.2s; }
+    .footer-col ul a:hover { opacity: 1; color: var(--accent); }
+    .footer-bottom { border-top: 1px solid var(--border); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--text-muted); flex-wrap: wrap; gap: 0.5rem; }
+
+    #toast { position: fixed; bottom: 2rem; right: 2rem; background: var(--accent); color: var(--bg-deep); padding: 0.8rem 1.5rem; border-radius: 6px; font-size: 0.9rem; font-weight: 500; opacity: 0; transform: translateY(10px); transition: opacity 0.3s, transform 0.3s; pointer-events: none; z-index: 999; }
+    #toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; gap: 2rem; } nav ul { display: none; } .mv-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">Exotic Aqua <span>Türkiye</span></a>
+  <ul>
+    <li><a href="index.html" class="active">Ana Sayfa</a></li>
+    <li><a href="products.html">Ürünler & Fiyatlar</a></li>
+    <li><a href="contact.html">İletişim</a></li>
+    <li><a href="products.html" class="nav-cta">Kataloğu İncele</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-badge">🇸🇬 Singapur Menşeli — Qian Hu Corporation İş Ortağı</span>
+    <h1>Singapur'un<br><em>Egzotik</em><br>Dünyası</h1>
+    <p>Singapur menşeli yüksek kaliteli tatlı su balıklarını, veteriner denetimli 14 günlük karantina süreciyle Türkiye pazarına sunuyoruz. Sağlıklı canlı, izlenebilir ticaret.</p>
+    <div class="btn-group">
+      <button class="btn-primary" onclick="window.location.href='products.html'">Koleksiyonu Keşfet</button>
+      <a class="btn-secondary" href="contact.html">Bize Ulaşın</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat"><span class="stat-num">7</span><span class="stat-label">Egzotik Tür</span></div>
+  <div class="stat"><span class="stat-num">14</span><span class="stat-label">Gün Karantina</span></div>
+  <div class="stat"><span class="stat-num">CPT</span><span class="stat-label">Teslim Şekli</span></div>
+  <div class="stat"><span class="stat-num">B2B</span><span class="stat-label">& E-Ticaret</span></div>
+</div>
+
+<section id="products">
+  <div class="section-header">
+    <span class="section-tag">Singapur Menşeli</span>
+    <h2>Öne Çıkan Türler</h2>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="card-img">🐠</div>
+      <div class="card-body">
+        <p class="card-origin">Singapur</p>
+        <h3 class="card-name">Neon Tetra</h3>
+        <p class="card-desc">Paracheirodon innesi — Canlı renkleri ve sürü halinde yüzme davranışıyla akvaryumların vazgeçilmezi.</p>
+        <div class="card-footer"><div class="card-price">₺45 <span>/ adet</span></div><button class="btn-card" onclick="addToCart('Neon Tetra')">Sepete Ekle</button></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="card-img">🐟</div>
+      <div class="card-body">
+        <p class="card-origin">Singapur</p>
+        <h3 class="card-name">Apistogramma</h3>
+        <p class="card-desc">Apistogramma sp. — Renk yelpazesiyle koleksiyoncuların favorisi, cüce ciklet türü.</p>
+        <div class="card-footer"><div class="card-price">₺320 <span>/ adet</span></div><button class="btn-card" onclick="addToCart('Apistogramma')">Sepete Ekle</button></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="card-img">🐡</div>
+      <div class="card-body">
+        <p class="card-origin">Singapur</p>
+        <h3 class="card-name">Gurami</h3>
+        <p class="card-desc">Trichogaster sp. — Hava soluma yeteneğiyle öne çıkan zarif görünümlü tropik balık.</p>
+        <div class="card-footer"><div class="card-price">₺85 <span>/ adet</span></div><button class="btn-card" onclick="addToCart('Gurami')">Sepete Ekle</button></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="card-img">🦈</div>
+      <div class="card-body">
+        <p class="card-origin">Singapur</p>
+        <h3 class="card-name">Pleco</h3>
+        <p class="card-desc">Hypostomus plecostomus — Akvaryum temizleyicisi olarak bilinen uzun ömürlü zırhlı yayın balığı.</p>
+        <div class="card-footer"><div class="card-price">₺180 <span>/ adet</span></div><button class="btn-card" onclick="addToCart('Pleco')">Sepete Ekle</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="section-header">
+    <span class="section-tag">Kurumsal Kimlik</span>
+    <h2>Misyon & Vizyon</h2>
+  </div>
+  <div class="mv-grid">
+    <div class="mv-card">
+      <h3>🎯 Misyonumuz</h3>
+      <p>Okyanus ötesi su altı dünyasının nadir ve egzotik renklerini, Singapur'dan Türkiye'ye uzanan güvenli ve sürdürülebilir bir köprü ile taşımak; canlı sağlığını merkeze alan lojistik çözümlerimizle akvaryum dünyasına yüksek kalite ve biyoçeşitlilik kazandırmaktır.</p>
+    </div>
+    <div class="mv-card">
+      <h3>🌊 Vizyonumuz</h3>
+      <p>Uluslararası ticaretteki gücümüzle okyanus ötesi sınırları ortadan kaldırarak; Türkiye'de egzotik akvaryum canlıları denilince akla gelen ilk referans noktası ve sektörün öncü tedarik zinciri lideri olmaktır.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-header">
+    <span class="section-tag">Neden Exotic Aqua Türkiye?</span>
+    <h2>Fark Yaratan Detaylar</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card"><span class="why-icon">✈️</span><h3>CPT Teslimat</h3><p>Singapur'dan İstanbul Havalimanı'na kadar nakliye Natsu International lojistik ortaklığıyla güvence altında. Risk sevkiyatla birlikte bize geçer.</p></div>
+    <div class="why-card"><span class="why-icon">🔬</span><h3>14 Gün Karantina</h3><p>Veteriner hekimler ve su ürünleri mühendisleri denetiminde biyogüvenlik protokolü. pH, amonyak ve sıcaklık dijital sensörlerle anlık takip.</p></div>
+    <div class="why-card"><span class="why-icon">📋</span><h3>Tam Belge Uyumu</h3><p>Sağlık Sertifikası, Menşe Şehadetnamesi, VGB ve Tesis Yeterlilik Belgesi ile Tarım ve Orman Bakanlığı onaylı ithalat.</p></div>
+    <div class="why-card"><span class="why-icon">💬</span><h3>Uzman Teknik Destek</h3><p>Satın alma sonrası egzotik tür bakımı danışmanlığı. Hobi sahipleri ve bayi iş ortaklarımıza profesyonel bilgi akışı.</p></div>
+  </div>
+</section>
+
+<div class="cta-banner">
+  <h2>B2B İş Ortaklığı mı Arıyorsunuz?</h2>
+  <p>Pet shoplar ve profesyonel akvaryumcular için özel toplu alım fiyatları ve öncelikli stok erişimi sunuyoruz.</p>
+  <button class="btn-primary" onclick="window.location.href='contact.html'">Teklif Alın</button>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href="index.html" style="font-size:1.3rem;">Exotic Aqua <span>Türkiye</span></a>
+      <p>Singapur menşeli egzotik tatlı su balıklarını veteriner denetimli karantina süreciyle Türkiye pazarına sunuyoruz. Qian Hu Corporation iş ortağı.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Sayfalar</h4>
+      <ul>
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="products.html">Ürünler & Fiyatlar</a></li>
+        <li><a href="contact.html">İletişim</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>İletişim</h4>
+      <ul>
+        <li><a href="mailto:exotic.aqua.turkiye@gmail.com">exotic.aqua.turkiye@gmail.com</a></li>
+        <li><a href="tel:+902121231212">(0212) 123 12 12</a></li>
+        <li><a href="contact.html">Büyükçekmece, İstanbul</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Exotic Aqua Türkiye. Tüm hakları saklıdır.</span>
+    <span>Singapur Menşeli Egzotik Tatlı Su Balıkları İthalatı</span>
+  </div>
+</footer>
+
+<div id="toast"></div>
+<script>
+  let cartCount = 0;
+  function addToCart(name) {
+    cartCount++;
+    const toast = document.getElementById('toast');
+    toast.textContent = `✓ ${name} sepete eklendi (${cartCount})`;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+  }
+</script>
+</body>
+</html>

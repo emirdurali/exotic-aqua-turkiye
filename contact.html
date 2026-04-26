@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İletişim — Exotic Aqua Türkiye</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-deep: #050d1a; --bg-dark: #0a1628; --bg-card: #0f1e35;
+      --accent: #3ecfb2; --text-main: #e8f0fe; --text-muted: #7a9bbf; --border: rgba(62,207,178,0.15);
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg-deep); color: var(--text-main); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.7; }
+
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(5,13,26,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 600; color: var(--text-main); text-decoration: none; }
+    .logo span { color: var(--accent); }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a { text-decoration: none; font-size: 0.9rem; color: var(--text-muted); letter-spacing: 0.03em; transition: color 0.2s; }
+    nav ul a:hover, nav ul a.active { color: var(--accent); }
+    .nav-cta { border: 1px solid var(--accent); color: var(--accent) !important; padding: 0.4rem 1.1rem; border-radius: 4px; }
+    .nav-cta:hover { background: var(--accent) !important; color: var(--bg-deep) !important; }
+
+    .page-header { padding: 4rem 5% 3rem; border-bottom: 1px solid var(--border); }
+    .section-tag { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 0.5rem; }
+    .page-header h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; }
+    .page-header p { color: var(--text-muted); margin-top: 0.5rem; font-size: 0.95rem; max-width: 520px; }
+
+    .contact-layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; padding: 4rem 5%; }
+
+    .info-section h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; margin-bottom: 1.5rem; }
+    .info-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem 1.4rem; margin-bottom: 1rem; display: flex; gap: 1rem; align-items: flex-start; }
+    .info-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .info-card h3 { font-size: 0.8rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.25rem; }
+    .info-card p, .info-card a { font-size: 0.92rem; color: var(--text-main); text-decoration: none; line-height: 1.6; }
+    .info-card a:hover { color: var(--accent); }
+
+    .dept-section { margin-top: 2rem; }
+    .dept-section h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; margin-bottom: 1.2rem; }
+    .dept-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .dept-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 0.9rem 1rem; }
+    .dept-card h4 { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.25rem; }
+    .dept-card p { font-size: 0.82rem; color: var(--text-muted); }
+
+    .form-section h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; margin-bottom: 1.5rem; }
+    .form-group { margin-bottom: 1.2rem; }
+    label { display: block; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.45rem; }
+    input, select, textarea { width: 100%; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main); font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 300; padding: 0.7rem 1rem; border-radius: 5px; outline: none; transition: border-color 0.2s; }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    input::placeholder, textarea::placeholder { color: var(--text-muted); opacity: 0.6; }
+    select option { background: var(--bg-card); }
+    textarea { resize: vertical; min-height: 120px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .btn-submit { width: 100%; background: var(--accent); color: var(--bg-deep); border: none; padding: 0.9rem 2rem; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 500; border-radius: 5px; cursor: pointer; transition: opacity 0.2s, transform 0.15s; margin-top: 0.5rem; }
+    .btn-submit:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    #form-success { display: none; background: rgba(62,207,178,0.1); border: 1px solid rgba(62,207,178,0.3); border-radius: 8px; padding: 2rem; text-align: center; margin-top: 1rem; }
+    #form-success .success-icon { font-size: 2.5rem; display: block; margin-bottom: 0.75rem; }
+    #form-success h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--accent); margin-bottom: 0.4rem; }
+    #form-success p { font-size: 0.88rem; color: var(--text-muted); }
+
+    .map-section { padding: 0 5% 4rem; }
+    .map-placeholder { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; height: 240px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; color: var(--text-muted); }
+    .map-placeholder span { font-size: 2.5rem; }
+    .map-placeholder p { font-size: 0.9rem; }
+    .map-placeholder a { color: var(--accent); font-size: 0.85rem; text-decoration: none; }
+    .map-placeholder a:hover { text-decoration: underline; }
+
+    footer { background: var(--bg-card); border-top: 1px solid var(--border); padding: 2rem 5%; text-align: center; font-size: 0.82rem; color: var(--text-muted); }
+
+    #toast { position: fixed; bottom: 2rem; right: 2rem; background: var(--accent); color: var(--bg-deep); padding: 0.8rem 1.5rem; border-radius: 6px; font-size: 0.9rem; font-weight: 500; opacity: 0; transform: translateY(10px); transition: opacity 0.3s, transform 0.3s; pointer-events: none; z-index: 999; }
+    #toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) { .contact-layout { grid-template-columns: 1fr; gap: 2rem; } }
+    @media (max-width: 768px) { nav ul { display: none; } .form-row { grid-template-columns: 1fr; } .dept-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">Exotic Aqua <span>Türkiye</span></a>
+  <ul>
+    <li><a href="index.html">Ana Sayfa</a></li>
+    <li><a href="products.html">Ürünler & Fiyatlar</a></li>
+    <li><a href="contact.html" class="active">İletişim</a></li>
+    <li><a href="products.html" class="nav-cta">Katalog</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <span class="section-tag">Bizimle İletişime Geçin</span>
+  <h1>İletişim</h1>
+  <p>Sipariş, B2B iş ortaklığı veya teknik danışmanlık için aşağıdaki formu doldurun ya da doğrudan ulaşın.</p>
+</div>
+
+<div class="contact-layout">
+
+  <div class="info-section">
+    <h2>İletişim Bilgileri</h2>
+
+    <div class="info-card">
+      <div class="info-icon">📍</div>
+      <div>
+        <h3>Adres</h3>
+        <p>Mimar Sinan Caddesi, E-5 Üzeri<br>Büyükçekmece, İstanbul</p>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-icon">📞</div>
+      <div>
+        <h3>Telefon & Faks</h3>
+        <a href="tel:+902121231212">(0212) 123 12 12</a><br>
+        <a href="tel:+902122221212" style="font-size:0.85rem; color:var(--text-muted);">Faks: (0212) 222 12 12</a>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-icon">✉️</div>
+      <div>
+        <h3>E-posta & Sosyal Medya</h3>
+        <a href="mailto:exotic.aqua.turkiye@gmail.com">exotic.aqua.turkiye@gmail.com</a><br>
+        <a href="https://instagram.com/exotic.aqua.turkiye" target="_blank" style="font-size:0.85rem; color:var(--text-muted);">📸 @exotic.aqua.turkiye</a>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-icon">🕐</div>
+      <div>
+        <h3>Çalışma Saatleri</h3>
+        <p>Pazartesi – Cuma: 09:00 – 18:00<br>
+        Cumartesi: 10:00 – 15:00<br>
+        Pazar: Kapalı</p>
+      </div>
+    </div>
+
+    <div class="dept-section">
+      <h2>Departmanlar</h2>
+      <div class="dept-grid">
+        <div class="dept-card">
+          <h4>Genel Müdür</h4>
+          <p>Ömer Yence</p>
+        </div>
+        <div class="dept-card">
+          <h4>Genel Müdür Yrd.</h4>
+          <p>Mesut Mert Bilaloğlu</p>
+        </div>
+        <div class="dept-card">
+          <h4>Gümrük Müşaviri</h4>
+          <p>Mustafa Yağız Yanar</p>
+        </div>
+        <div class="dept-card">
+          <h4>Finans & Muhasebe</h4>
+          <p>Ali İnam</p>
+        </div>
+        <div class="dept-card">
+          <h4>İnsan Kaynakları</h4>
+          <p>Berhan Ammar Battal</p>
+        </div>
+        <div class="dept-card">
+          <h4>Pazarlama</h4>
+          <p>Alperen Alkan</p>
+        </div>
+        <div class="dept-card" style="grid-column: 1 / -1;">
+          <h4>Lojistik</h4>
+          <p>Mehmetcan Önel — Singapur–İstanbul hattı, Natsu International iş ortaklığı</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <h2>Mesaj Gönderin</h2>
+    <div id="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">Ad</label>
+          <input type="text" id="fname" placeholder="Adınız" />
+        </div>
+        <div class="form-group">
+          <label for="lname">Soyad</label>
+          <input type="text" id="lname" placeholder="Soyadınız" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">E-posta</label>
+        <input type="email" id="email" placeholder="ornek@email.com" />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Telefon <span style="color:var(--text-muted);font-weight:300;text-transform:none;">(isteğe bağlı)</span></label>
+        <input type="tel" id="phone" placeholder="+90 5__ ___ __ __" />
+      </div>
+
+      <div class="form-group">
+        <label for="subject">Konu</label>
+        <select id="subject">
+          <option value="">Seçiniz...</option>
+          <option value="siparis">Sipariş & Fiyat Teklifi</option>
+          <option value="b2b">B2B İş Ortaklığı (Pet Shop / Bayi)</option>
+          <option value="toplu">Toplu Alım</option>
+          <option value="teknik">Teknik Danışmanlık (Tür Bakımı)</option>
+          <option value="kargo">Kargo & Teslimat</option>
+          <option value="diger">Diğer</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Mesajınız</label>
+        <textarea id="message" placeholder="Hangi türlerle ilgileniyorsunuz? Adet, teslimat bilgileri veya B2B iş birliği talebinizi paylaşabilirsiniz..."></textarea>
+      </div>
+
+      <button class="btn-submit" onclick="submitForm()">Gönder →</button>
+    </div>
+
+    <div id="form-success">
+      <span class="success-icon">✅</span>
+      <h3>Mesajınız İletildi!</h3>
+      <p>En geç 1 iş günü içinde exotic.aqua.turkiye@gmail.com adresinden size geri döneceğiz.</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="map-section">
+  <div class="map-placeholder">
+    <span>🗺️</span>
+    <p>Mimar Sinan Caddesi, E-5 Üzeri — Büyükçekmece, İstanbul</p>
+    <a href="https://maps.google.com/?q=Büyükçekmece+İstanbul" target="_blank">Google Maps'te Aç →</a>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 Exotic Aqua Türkiye — Singapur Menşeli Egzotik Tatlı Su Balıkları İthalatı</p>
+</footer>
+
+<div id="toast"></div>
+<script>
+  function submitForm() {
+    const fname = document.getElementById('fname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const subject = document.getElementById('subject').value;
+    const message = document.getElementById('message').value.trim();
+
+    if (!fname || !email || !subject || !message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = '⚠ Lütfen zorunlu alanları doldurun.';
+      toast.style.background = '#e24b4a';
+      toast.style.color = '#fff';
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2800);
+      return;
+    }
+
+    document.getElementById('contact-form').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  }
+</script>
+</body>
+</html>
